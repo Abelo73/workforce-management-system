@@ -7,6 +7,11 @@ export const EMPLOYEES_ROUTES: Routes = [
       import('./pages/employees-page/employees-page').then((m) => m.EmployeesPage),
   },
   {
+    path: 'new',
+    loadComponent: () =>
+      import('./pages/employee-create-page/employee-create-page').then((m) => m.EmployeeCreatePage),
+  },
+  {
     path: ':id/edit',
     loadComponent: () =>
       import('./pages/employee-edit-page/employee-edit-page').then((m) => m.EmployeeEditPage),

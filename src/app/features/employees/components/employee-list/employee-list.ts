@@ -190,7 +190,14 @@ import { Employee } from '../../models/employee.model';
       color: #475467;
     }
 
+    .button--danger {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #b42318;
+    }
+
     .button--ghost:hover,
+    .button--danger:hover,
     .button--secondary:hover:not(:disabled) {
       background: #f8fafc;
     }
@@ -354,6 +361,7 @@ export class EmployeeList {
   readonly refreshRequested = output<void>();
   readonly viewRequested = output<Employee>();
   readonly editRequested = output<Employee>();
+  readonly deactivateRequested = output<Employee>();
 
   protected readonly totalItems = computed(() => this.employees().length);
   protected readonly totalPages = computed(() => Math.max(1, Math.ceil(this.totalItems() / this.pageSize())));

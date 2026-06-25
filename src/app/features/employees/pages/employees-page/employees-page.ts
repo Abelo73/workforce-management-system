@@ -21,7 +21,7 @@ import { EmployeesStateService } from '../../services/employees-state.service';
           </p>
         </div>
 
-        <button type="button" class="primary-action">Add employee</button>
+        <button type="button" class="primary-action" (click)="createEmployee()">Add employee</button>
       </header>
 
       <div class="stats-grid" aria-label="Employee summary">
@@ -55,6 +55,7 @@ import { EmployeesStateService } from '../../services/employees-state.service';
         (refreshRequested)="refreshEmployees()"
         (viewRequested)="viewEmployee($event)"
         (editRequested)="editEmployee($event)"
+        (deactivateRequested)="deactivateEmployee($event)"
       />
     </section>
   `,
@@ -185,5 +186,13 @@ export class EmployeesPage implements OnInit {
 
   protected editEmployee(employee: Employee): void {
     this.router.navigate(['/employees', employee.id, 'edit']);
+  }
+
+  protected createEmployee(): void {
+    this.router.navigate(['/employees', 'new']);
+  }
+
+  protected deactivateEmployee(employee: Employee): void {
+    this.employeesState.deactivateEmployee(employee).subscribe();
   }
 }

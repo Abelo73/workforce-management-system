@@ -70,6 +70,23 @@ export class EmployeesStateService {
       });
   }
 
+  createEmployee(employee: Employee) {
+    this.saving.set(true);
+    this.error.set(null);
+
+    return this.employeesApi.createEmployee(employee).pipe(
+      tap((createdEmployee) => {
+        this.selectedEmployee.set(createdEmployee);
+        this.employees.update((employees) => [createdEmployee, ...employees]);
+      }),
+      catchError((error: unknown) => {
+        this.error.set('Unable to create employee. Please check the form and try again.');
+        return throwError(() => error);
+      }),
+      finalize(() => this.saving.set(false)),
+    );
+  }
+
   updateEmployee(id: string, changes: Partial<Employee>) {
     this.saving.set(true);
     this.error.set(null);
@@ -86,6 +103,28 @@ export class EmployeesStateService {
       }),
       catchError((error: unknown) => {
         this.error.set('Unable to update employee. Please check the form and try again.');
+        return throwError(() => error);
+      }),
+      finalize(() => this.saving.set(false)),
+    );
+  }
+
+  deactivateEmployee(employee: Employee) {
+    this.saving.set(true);
+    this.error.set(null);
+
+    return this.employeesApi.patchEmployee(employee.id, {
+      status: 'inactive',
+      updatedAt: new Date().toISOString(),
+    }).pipe(
+      tap((updatedEmployee) => {
+        this.selectedEmployee.set(updatedEmployee);
+        this.employees.update((employees) =>
+          employees.map((item) => (item.id === updatedEmployee.id ? updatedEmployee : item)),
+        );
+      }),
+      catchError((error: unknown) => {
+        this.error.set('Unable to deactivate employee. Please try again.');
         return throwError(() => error);
       }),
       finalize(() => this.saving.set(false)),
