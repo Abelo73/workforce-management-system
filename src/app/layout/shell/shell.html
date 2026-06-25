@@ -1,0 +1,53 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav mode="side" opened class="shell__sidenav">
+    <div class="brand">
+      <span class="brand__mark">W</span>
+      <div>
+        <span class="brand__name">Workforce</span>
+        <span class="brand__meta">Enterprise Suite</span>
+      </div>
+    </div>
+
+    <div class="nav-section">Workspace</div>
+    <mat-nav-list aria-label="Main navigation" class="nav-list">
+      @for (item of navItems; track item.route) {
+        <a
+          mat-list-item
+          [routerLink]="item.route"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        >
+          <span matListItemIcon class="nav-glyph">{{ item.label[0] }}</span>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <span class="avatar">AA</span>
+        <div>
+          <strong>Abel Admin</strong>
+          <span>System owner</span>
+        </div>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell__main">
+    <mat-toolbar class="topbar">
+      <div>
+        <span class="topbar__eyebrow">Operations</span>
+        <h1>Workforce Management</h1>
+      </div>
+      <span class="topbar__spacer"></span>
+      <button mat-button class="topbar-action" type="button">Search</button>
+      <button mat-button class="topbar-action" type="button">Notifications</button>
+      <button mat-button class="topbar-action" type="button" routerLink="/profile">Profile</button>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
