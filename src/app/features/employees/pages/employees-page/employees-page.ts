@@ -1,11 +1,15 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
+import { EmployeeFilters } from '../../components/employee-filters/employee-filters';
 import { EmployeeList } from '../../components/employee-list/employee-list';
+import { EmployeeQuery } from '../../interfaces/employee-query.interface';
+import { Employee } from '../../models/employee.model';
 import { EmployeesStateService } from '../../services/employees-state.service';
 
 @Component({
   selector: 'app-employees-page',
-  imports: [EmployeeList],
+  imports: [EmployeeFilters, EmployeeList],
   template: `
     <section class="employees-page">
       <header class="page-header">
@@ -39,6 +43,8 @@ import { EmployeesStateService } from '../../services/employees-state.service';
         </article>
       </div>
 
+      <app-employee-filters (filtersChanged)="applyFilters($event)" />
+
       <app-employee-list
         [employees]="employeesState.employees()"
         [loading]="employeesState.loading()"
@@ -47,6 +53,8 @@ import { EmployeesStateService } from '../../services/employees-state.service';
         [pageSize]="pageSize"
         (pageChanged)="page.set($event)"
         (refreshRequested)="refreshEmployees()"
+        (viewRequested)="viewEmployee($event)"
+        (editRequested)="editEmployee($event)"
       />
     </section>
   `,
@@ -154,15 +162,28 @@ import { EmployeesStateService } from '../../services/employees-state.service';
 })
 export class EmployeesPage implements OnInit {
   protected readonly employeesState = inject(EmployeesStateService);
+  private readonly router = inject(Router);
   protected readonly page = signal(1);
-  protected readonly pageSize = 10;
+  protected readonly pageSize = 5;
 
   ngOnInit(): void {
     this.employeesState.loadEmployees();
   }
 
-  protected refreshEmployees(): void {
+  protected applyFilters(query: EmployeeQuery): void {
     this.page.set(1);
-    this.employeesState.loadEmployees();
+    this.employeesState.loadEmployees(query);
+  }
+
+  protected refreshEmployees(): void {
+    this.employeesState.loadEmployees(this.employeesState.query());
+  }
+
+  protected viewEmployee(employee: Employee): void {
+    this.router.navigate(['/employees', employee.id]);
+  }
+
+  protected editEmployee(employee: Employee): void {
+    this.router.navigate(['/employees', employee.id, 'edit']);
   }
 }

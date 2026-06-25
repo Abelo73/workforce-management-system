@@ -1490,8 +1490,8 @@
       "id": "emp-016",
       "employeeNumber": "WMS-2026016",
       "firstName": "Abigail",
-      "lastName": "Taylor",
-      "name": "Abigail Taylor",
+      "lastName": "Adisu",
+      "name": "Abigail Adisu",
       "email": "abigail.taylor@workforcepro.example",
       "phone": "+1-555-156-2332",
       "address": {
@@ -1517,7 +1517,7 @@
         "phone": "+1-555-436-2692"
       },
       "createdAt": "2025-07-11T09:00:00.000Z",
-      "updatedAt": "2026-06-09T09:00:00.000Z",
+      "updatedAt": "2026-06-25T12:30:26.626Z",
       "metadata": {
         "source": "mock-backend",
         "environment": "development",

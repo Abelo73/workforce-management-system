@@ -15,16 +15,25 @@ import { Employee } from '../../models/employee.model';
           <p>{{ totalItems() }} employees loaded from the workforce backend.</p>
         </div>
 
-        <button type="button" class="button button--secondary" (click)="refreshRequested.emit()">
-          Refresh
+        <button
+          type="button"
+          class="button button--secondary"
+          [disabled]="loading()"
+          (click)="refreshRequested.emit()"
+        >
+          {{ loading() ? 'Refreshing...' : 'Refresh' }}
         </button>
       </div>
 
-      @if (loading()) {
-        <div class="state-message">Loading employees...</div>
-      } @else if (error()) {
+      @if (error()) {
         <div class="state-message state-message--error">{{ error() }}</div>
-      } @else {
+      }
+
+      <div class="table-region" [class.table-region--busy]="loading()">
+        @if (loading()) {
+          <div class="loading-bar" aria-label="Refreshing employee table"></div>
+        }
+
         <div class="table-shell">
           <table>
             <thead>
@@ -39,74 +48,80 @@ import { Employee } from '../../models/employee.model';
               </tr>
             </thead>
             <tbody>
-              @for (employee of paginatedEmployees(); track employee.id) {
+              @if (loading() && totalItems() === 0) {
                 <tr>
-                  <td>
-                    <div class="employee-cell">
-                      <img [src]="employee.profileImageUrl" [alt]="employee.name" />
-                      <div>
-                        <strong>{{ employee.name }}</strong>
-                        <span>{{ employee.email }}</span>
+                  <td colspan="7" class="empty-cell">Loading employees...</td>
+                </tr>
+              } @else {
+                @for (employee of paginatedEmployees(); track employee.id) {
+                  <tr>
+                    <td>
+                      <div class="employee-cell">
+                        <img [src]="employee.profileImageUrl" [alt]="employee.name" />
+                        <div>
+                          <strong>{{ employee.name }}</strong>
+                          <span>{{ employee.email }}</span>
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td>
-                    <strong>{{ employee.jobTitle }}</strong>
-                    <span class="muted">{{ employee.employeeNumber }}</span>
-                  </td>
-                  <td>
-                    <app-employee-status-badge [status]="employee.status" />
-                  </td>
-                  <td>{{ employee.employmentType.replace('_', ' ') }}</td>
-                  <td>{{ employee.location }}</td>
-                  <td>{{ employee.hireDate | date: 'mediumDate' }}</td>
-                  <td>
-                    <div class="row-actions">
-                      <button type="button" class="button button--ghost" (click)="viewRequested.emit(employee)">
-                        View
-                      </button>
-                      <button type="button" class="button button--ghost" (click)="editRequested.emit(employee)">
-                        Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="7" class="empty-cell">No employees found.</td>
-                </tr>
+                    </td>
+                    <td>
+                      <strong>{{ employee.jobTitle }}</strong>
+                      <span class="muted">{{ employee.employeeNumber }}</span>
+                    </td>
+                    <td>
+                      <app-employee-status-badge [status]="employee.status" />
+                    </td>
+                    <td>{{ employee.employmentType.replace('_', ' ') }}</td>
+                    <td>{{ employee.location }}</td>
+                    <td>{{ employee.hireDate | date: 'mediumDate' }}</td>
+                    <td>
+                      <div class="row-actions">
+                        <button type="button" class="button button--ghost" (click)="viewRequested.emit(employee)">
+                          View
+                        </button>
+                        <button type="button" class="button button--ghost" (click)="editRequested.emit(employee)">
+                          Edit
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="7" class="empty-cell">No employees found.</td>
+                  </tr>
+                }
               }
             </tbody>
           </table>
         </div>
+      </div>
 
-        <footer class="pagination-bar">
-          <p>
-            Showing <strong>{{ rangeStart() }}</strong> to <strong>{{ rangeEnd() }}</strong> of
-            <strong>{{ totalItems() }}</strong>
-          </p>
+      <footer class="pagination-bar">
+        <p>
+          Showing <strong>{{ rangeStart() }}</strong> to <strong>{{ rangeEnd() }}</strong> of
+          <strong>{{ totalItems() }}</strong>
+        </p>
 
-          <div class="pagination-actions">
-            <button
-              type="button"
-              class="button button--secondary"
-              [disabled]="page() === 1"
-              (click)="previousPage()"
-            >
-              Previous
-            </button>
-            <span>Page {{ page() }} of {{ totalPages() }}</span>
-            <button
-              type="button"
-              class="button button--secondary"
-              [disabled]="page() === totalPages()"
-              (click)="nextPage()"
-            >
-              Next
-            </button>
-          </div>
-        </footer>
-      }
+        <div class="pagination-actions">
+          <button
+            type="button"
+            class="button button--secondary"
+            [disabled]="page() === 1 || loading()"
+            (click)="previousPage()"
+          >
+            Previous
+          </button>
+          <span>Page {{ page() }} of {{ totalPages() }}</span>
+          <button
+            type="button"
+            class="button button--secondary"
+            [disabled]="page() === totalPages() || loading()"
+            (click)="nextPage()"
+          >
+            Next
+          </button>
+        </div>
+      </footer>
     </section>
   `,
   styles: [`
@@ -181,17 +196,56 @@ import { Employee } from '../../models/employee.model';
     }
 
     .state-message {
-      padding: 2rem;
-      color: #475467;
-      text-align: center;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b42318;
+      font-size: 0.9rem;
     }
 
-    .state-message--error {
-      color: #b42318;
+    .table-region {
+      position: relative;
+    }
+
+    .table-region--busy .table-shell {
+      opacity: 0.72;
+    }
+
+    .loading-bar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1;
+      height: 3px;
+      overflow: hidden;
+      background: #ccfbf1;
+    }
+
+    .loading-bar::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -35%;
+      width: 35%;
+      background: #14b8a6;
+      content: '';
+      animation: loading-slide 1s ease-in-out infinite;
+    }
+
+    @keyframes loading-slide {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(390%);
+      }
     }
 
     .table-shell {
       overflow-x: auto;
+      transition: opacity 160ms ease;
     }
 
     table {

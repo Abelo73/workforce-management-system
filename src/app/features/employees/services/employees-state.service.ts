@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { finalize } from 'rxjs';
+import { catchError, finalize, tap, throwError } from 'rxjs';
 
 import { Employee } from '../models/employee.model';
 import { EmployeeQuery } from '../interfaces/employee-query.interface';
@@ -15,11 +15,12 @@ export class EmployeesStateService {
   readonly selectedEmployee = signal<Employee | null>(null);
   readonly query = signal<EmployeeQuery>({
     page: 1,
-    pageSize: 20,
+    pageSize: 50,
     sortBy: 'name',
     sortDirection: 'asc',
   });
   readonly loading = signal(false);
+  readonly saving = signal(false);
   readonly error = signal<string | null>(null);
 
   readonly totalEmployees = computed(() => this.employees().length);
@@ -47,7 +48,6 @@ export class EmployeesStateService {
         },
         error: () => {
           this.error.set('Unable to load employees. Please try again.');
-          this.employees.set([]);
         },
       });
   }
@@ -68,6 +68,28 @@ export class EmployeesStateService {
           this.error.set('Unable to load the selected employee.');
         },
       });
+  }
+
+  updateEmployee(id: string, changes: Partial<Employee>) {
+    this.saving.set(true);
+    this.error.set(null);
+
+    return this.employeesApi.patchEmployee(id, {
+      ...changes,
+      updatedAt: new Date().toISOString(),
+    }).pipe(
+      tap((updatedEmployee) => {
+        this.selectedEmployee.set(updatedEmployee);
+        this.employees.update((employees) =>
+          employees.map((employee) => (employee.id === updatedEmployee.id ? updatedEmployee : employee)),
+        );
+      }),
+      catchError((error: unknown) => {
+        this.error.set('Unable to update employee. Please check the form and try again.');
+        return throwError(() => error);
+      }),
+      finalize(() => this.saving.set(false)),
+    );
   }
 
   updateQuery(partialQuery: Partial<EmployeeQuery>): void {
