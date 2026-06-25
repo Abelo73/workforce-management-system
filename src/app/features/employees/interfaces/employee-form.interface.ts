@@ -9,4 +9,5 @@ export interface EmployeeFormValue {
   status: EmployeeStatus;
   employmentType: EmploymentType;
   location: string;
+  departmentId: string;
 }

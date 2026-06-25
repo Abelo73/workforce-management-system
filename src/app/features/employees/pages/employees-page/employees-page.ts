@@ -43,10 +43,14 @@ import { EmployeesStateService } from '../../services/employees-state.service';
         </article>
       </div>
 
-      <app-employee-filters (filtersChanged)="applyFilters($event)" />
+      <app-employee-filters
+        [departments]="employeesState.departments()"
+        (filtersChanged)="applyFilters($event)"
+      />
 
       <app-employee-list
         [employees]="employeesState.employees()"
+        [departments]="employeesState.departments()"
         [loading]="employeesState.loading()"
         [error]="employeesState.error()"
         [page]="page()"
@@ -62,7 +66,7 @@ import { EmployeesStateService } from '../../services/employees-state.service';
   styles: [`
     .employees-page {
       display: grid;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .page-header {
@@ -74,13 +78,13 @@ import { EmployeesStateService } from '../../services/employees-state.service';
 
     .eyebrow,
     .description {
-      color: #667085;
+      color: var(--wf-muted);
     }
 
     .eyebrow {
       margin: 0 0 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: var(--wf-section-size);
+      font-weight: 800;
       letter-spacing: 0;
       text-transform: uppercase;
     }
@@ -91,56 +95,77 @@ import { EmployeesStateService } from '../../services/employees-state.service';
     }
 
     h1 {
-      color: #101828;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1;
+      color: var(--wf-ink);
+      font-family: var(--wf-font-display);
+      font-size: var(--wf-title-size);
+      font-weight: 700;
+      line-height: var(--wf-title-line);
     }
 
     .description {
-      margin-top: 0.65rem;
+      margin-top: 0.55rem;
       max-width: 640px;
-      line-height: 1.6;
+      font-size: var(--wf-body-size);
+      line-height: 1.55;
     }
 
     .primary-action {
       min-height: 38px;
-      border: 1px solid #101828;
-      border-radius: 8px;
-      padding: 0 0.9rem;
-      background: #101828;
-      color: #ffffff;
+      border: 1px solid var(--wf-ink);
+      border-radius: var(--wf-radius-control);
+      padding: 0 0.95rem;
+      background: var(--wf-ink);
+      color: var(--wf-canvas);
       font: inherit;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+    }
+
+    .primary-action:hover {
+      background: color-mix(in srgb, var(--wf-ink) 88%, var(--wf-moss));
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
 
     .stat-card {
       display: grid;
-      gap: 0.5rem;
-      border: 1px solid #e4e7ec;
-      border-radius: 12px;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      gap: 0.55rem;
+      min-height: 96px;
+      border: 1px solid var(--wf-line);
+      border-radius: var(--wf-radius-panel);
+      padding: 0.95rem;
+      background: var(--wf-canvas);
+      box-shadow: var(--wf-shadow-soft);
     }
 
     .stat-card span {
-      color: #667085;
-      font-size: 0.82rem;
-      font-weight: 650;
+      color: var(--wf-muted);
+      font-size: var(--wf-meta-size);
+      font-weight: 800;
     }
 
     .stat-card strong {
-      color: #101828;
-      font-size: 1.7rem;
+      color: var(--wf-ink);
+      font-size: 1.75rem;
+      font-weight: 800;
       line-height: 1;
+    }
+
+    .stat-card:nth-child(2) {
+      box-shadow: inset 3px 0 0 var(--wf-moss), var(--wf-shadow-soft);
+    }
+
+    .stat-card:nth-child(3) {
+      box-shadow: inset 3px 0 0 #c18a36, var(--wf-shadow-soft);
+    }
+
+    .stat-card:nth-child(4) {
+      box-shadow: inset 3px 0 0 var(--wf-clay), var(--wf-shadow-soft);
     }
 
     @media (max-width: 900px) {
@@ -168,6 +193,7 @@ export class EmployeesPage implements OnInit {
   protected readonly pageSize = 5;
 
   ngOnInit(): void {
+    this.employeesState.loadDepartments();
     this.employeesState.loadEmployees();
   }
 

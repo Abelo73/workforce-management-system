@@ -1,12 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 
+import { TableLoading } from '../../../../shared/components/table-loading/table-loading';
+import { Department } from '../../../departments/models/department.model';
 import { EmployeeStatusBadge } from '../employee-status-badge/employee-status-badge';
 import { Employee } from '../../models/employee.model';
 
 @Component({
   selector: 'app-employee-list',
-  imports: [DatePipe, EmployeeStatusBadge],
+  imports: [DatePipe, TableLoading, EmployeeStatusBadge],
   template: `
     <section class="employee-list">
       <div class="employee-list__toolbar">
@@ -34,8 +36,11 @@ import { Employee } from '../../models/employee.model';
           <div class="loading-bar" aria-label="Refreshing employee table"></div>
         }
 
-        <div class="table-shell">
-          <table>
+        @if (loading() && totalItems() === 0) {
+          <app-table-loading [rows]="pageSize()" [columns]="7" />
+        } @else {
+          <div class="table-shell">
+            <table>
             <thead>
               <tr>
                 <th>Employee</th>
@@ -48,16 +53,13 @@ import { Employee } from '../../models/employee.model';
               </tr>
             </thead>
             <tbody>
-              @if (loading() && totalItems() === 0) {
-                <tr>
-                  <td colspan="7" class="empty-cell">Loading employees...</td>
-                </tr>
-              } @else {
-                @for (employee of paginatedEmployees(); track employee.id) {
+              @for (employee of paginatedEmployees(); track employee.id) {
                   <tr>
                     <td>
                       <div class="employee-cell">
-                        <img [src]="employee.profileImageUrl" [alt]="employee.name" />
+                        <span class="avatar-frame">
+                          <img [src]="employee.profileImageUrl" [alt]="employee.name" />
+                        </span>
                         <div>
                           <strong>{{ employee.name }}</strong>
                           <span>{{ employee.email }}</span>
@@ -65,8 +67,9 @@ import { Employee } from '../../models/employee.model';
                       </div>
                     </td>
                     <td>
-                      <strong>{{ employee.jobTitle }}</strong>
+                      <strong class="role-title">{{ employee.jobTitle }}</strong>
                       <span class="muted">{{ employee.employeeNumber }}</span>
+                      <span class="muted">{{ departmentName(employee.departmentId) }}</span>
                     </td>
                     <td>
                       <app-employee-status-badge [status]="employee.status" />
@@ -82,18 +85,21 @@ import { Employee } from '../../models/employee.model';
                         <button type="button" class="button button--ghost" (click)="editRequested.emit(employee)">
                           Edit
                         </button>
+                        <button type="button" class="button button--danger" (click)="deactivateRequested.emit(employee)">
+                          Deactivate
+                        </button>
                       </div>
                     </td>
                   </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="7" class="empty-cell">No employees found.</td>
-                  </tr>
-                }
+              } @empty {
+                <tr>
+                  <td colspan="7" class="empty-cell">No employees found.</td>
+                </tr>
               }
             </tbody>
           </table>
         </div>
+        }
       </div>
 
       <footer class="pagination-bar">
@@ -127,10 +133,10 @@ import { Employee } from '../../models/employee.model';
   styles: [`
     .employee-list {
       overflow: hidden;
-      border: 1px solid #e4e7ec;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      border: 1px solid var(--wf-line);
+      border-radius: var(--wf-radius-panel);
+      background: var(--wf-canvas);
+      box-shadow: var(--wf-shadow-soft);
     }
 
     .employee-list__toolbar,
@@ -139,11 +145,11 @@ import { Employee } from '../../models/employee.model';
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 1rem;
+      padding: 0.95rem 1rem;
     }
 
     .employee-list__toolbar {
-      border-bottom: 1px solid #e4e7ec;
+      border-bottom: 1px solid var(--wf-line);
     }
 
     h2,
@@ -152,24 +158,25 @@ import { Employee } from '../../models/employee.model';
     }
 
     h2 {
-      color: #101828;
-      font-size: 1rem;
-      font-weight: 750;
+      color: var(--wf-ink);
+      font-family: var(--wf-font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
     }
 
     p,
     .muted {
-      color: #667085;
-      font-size: 0.86rem;
+      color: var(--wf-muted);
+      font-size: var(--wf-meta-size);
     }
 
     .button {
-      min-height: 36px;
-      border-radius: 8px;
-      padding: 0 0.8rem;
+      min-height: 34px;
+      border-radius: var(--wf-radius-control);
+      padding: 0 0.72rem;
       font: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -179,34 +186,37 @@ import { Employee } from '../../models/employee.model';
     }
 
     .button--secondary {
-      border: 1px solid #d0d5dd;
-      background: #ffffff;
-      color: #344054;
+      border: 1px solid var(--wf-line);
+      background: var(--wf-canvas);
+      color: var(--wf-ink);
+    }
+
+    .button--ghost,
+    .button--danger {
+      min-height: 30px;
+      border: 1px solid transparent;
+      background: transparent;
     }
 
     .button--ghost {
-      border: 1px solid transparent;
-      background: transparent;
-      color: #475467;
+      color: var(--wf-muted);
     }
 
     .button--danger {
-      border: 1px solid transparent;
-      background: transparent;
-      color: #b42318;
+      color: var(--wf-clay);
     }
 
     .button--ghost:hover,
     .button--danger:hover,
     .button--secondary:hover:not(:disabled) {
-      background: #f8fafc;
+      background: var(--wf-oat);
     }
 
     .state-message {
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid #fecaca;
-      background: #fef2f2;
-      color: #b42318;
+      border-bottom: 1px solid color-mix(in srgb, var(--wf-clay) 30%, white);
+      background: var(--wf-clay-50);
+      color: var(--wf-clay);
       font-size: 0.9rem;
     }
 
@@ -226,7 +236,7 @@ import { Employee } from '../../models/employee.model';
       z-index: 1;
       height: 3px;
       overflow: hidden;
-      background: #ccfbf1;
+      background: var(--wf-olive-50);
     }
 
     .loading-bar::after {
@@ -235,19 +245,22 @@ import { Employee } from '../../models/employee.model';
       bottom: 0;
       left: -35%;
       width: 35%;
-      background: #14b8a6;
+      background: var(--wf-moss);
       content: '';
       animation: loading-slide 1s ease-in-out infinite;
     }
 
-    @keyframes loading-slide {
-      from {
-        transform: translateX(0);
+    @media (prefers-reduced-motion: reduce) {
+      .loading-bar::after {
+        animation: none;
+        left: 0;
+        width: 100%;
       }
+    }
 
-      to {
-        transform: translateX(390%);
-      }
+    @keyframes loading-slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(390%); }
     }
 
     .table-shell {
@@ -257,33 +270,38 @@ import { Employee } from '../../models/employee.model';
 
     table {
       width: 100%;
-      min-width: 980px;
+      min-width: 1040px;
       border-collapse: collapse;
     }
 
     th,
     td {
-      border-bottom: 1px solid #eef2f6;
-      padding: 0.85rem 1rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--wf-line) 72%, white);
+      padding: 0.78rem 1rem;
       text-align: left;
       vertical-align: middle;
     }
 
     th {
-      color: #667085;
-      background: #fcfcfd;
-      font-size: 0.74rem;
-      font-weight: 800;
+      color: var(--wf-muted);
+      background: color-mix(in srgb, var(--wf-oat) 58%, var(--wf-canvas));
+      font-size: var(--wf-table-header-size);
+      font-weight: 900;
       text-transform: uppercase;
     }
 
+    tbody tr {
+      position: relative;
+    }
+
     tbody tr:hover {
-      background: #fcfcfd;
+      background: color-mix(in srgb, var(--wf-oat) 55%, var(--wf-canvas));
+      box-shadow: inset 4px 0 0 var(--wf-moss);
     }
 
     td {
-      color: #344054;
-      font-size: 0.9rem;
+      color: var(--wf-ink);
+      font-size: var(--wf-body-size);
     }
 
     td strong,
@@ -294,49 +312,72 @@ import { Employee } from '../../models/employee.model';
     .employee-cell {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.78rem;
     }
 
-    .employee-cell img {
-      width: 38px;
-      height: 38px;
-      border: 1px solid #e4e7ec;
+    .avatar-frame {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid color-mix(in srgb, var(--wf-moss) 28%, var(--wf-mist));
+      border-radius: 14px;
+      background: var(--wf-olive-50);
+      box-shadow: 3px 3px 0 var(--wf-oat);
+    }
+
+    .avatar-frame img {
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      background: #f8fafc;
+      background: var(--wf-canvas);
+    }
+
+    .employee-cell strong {
+      color: var(--wf-ink);
+      font-size: var(--wf-name-size);
+      font-weight: 800;
     }
 
     .employee-cell span,
     .muted {
-      margin-top: 0.15rem;
-      font-size: 0.82rem;
+      margin-top: 0.12rem;
+      color: var(--wf-muted);
+      font-size: var(--wf-meta-size);
+    }
+
+    .role-title {
+      color: var(--wf-ink);
+      font-size: var(--wf-role-size);
+      font-weight: 750;
     }
 
     .actions-column {
-      width: 150px;
+      width: 220px;
     }
 
     .row-actions,
     .pagination-actions {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
 
     .pagination-bar {
-      border-top: 1px solid #e4e7ec;
-      background: #fcfcfd;
+      border-top: 1px solid var(--wf-line);
+      background: color-mix(in srgb, var(--wf-oat) 42%, var(--wf-canvas));
     }
 
     .pagination-actions span {
-      color: #475467;
-      font-size: 0.86rem;
-      font-weight: 650;
+      color: var(--wf-muted);
+      font-size: var(--wf-meta-size);
+      font-weight: 800;
       white-space: nowrap;
     }
 
     .empty-cell {
       padding: 2rem;
-      color: #667085;
+      color: var(--wf-muted);
       text-align: center;
     }
 
@@ -352,6 +393,7 @@ import { Employee } from '../../models/employee.model';
 })
 export class EmployeeList {
   readonly employees = input.required<Employee[]>();
+  readonly departments = input<Department[]>([]);
   readonly loading = input(false);
   readonly error = input<string | null>(null);
   readonly page = input(1);
@@ -390,5 +432,9 @@ export class EmployeeList {
     if (this.page() < this.totalPages()) {
       this.pageChanged.emit(this.page() + 1);
     }
+  }
+
+  protected departmentName(departmentId: string): string {
+    return this.departments().find((department) => department.id === departmentId)?.name ?? departmentId;
   }
 }

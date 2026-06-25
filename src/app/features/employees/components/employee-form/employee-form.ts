@@ -1,6 +1,7 @@
 import { Component, effect, input, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
+import { Department } from '../../../departments/models/department.model';
 import { EmployeeFormValue } from '../../interfaces/employee-form.interface';
 import { Employee, EmployeeStatus, EmploymentType } from '../../models/employee.model';
 
@@ -13,6 +14,7 @@ type EmployeeFormControls = {
   status: FormControl<EmployeeStatus>;
   employmentType: FormControl<EmploymentType>;
   location: FormControl<string>;
+  departmentId: FormControl<string>;
 };
 
 @Component({
@@ -27,6 +29,14 @@ type EmployeeFormControls = {
         <label><span>Phone</span><input type="tel" formControlName="phone" /></label>
         <label><span>Job title</span><input type="text" formControlName="jobTitle" /></label>
         <label><span>Location</span><input type="text" formControlName="location" /></label>
+        <label>
+          <span>Department</span>
+          <select formControlName="departmentId">
+            @for (department of departments(); track department.id) {
+              <option [value]="department.id">{{ department.name }}</option>
+            }
+          </select>
+        </label>
         <label>
           <span>Status</span>
           <select formControlName="status">
@@ -74,6 +84,7 @@ type EmployeeFormControls = {
 })
 export class EmployeeForm {
   readonly employee = input<Employee | null>(null);
+  readonly departments = input<Department[]>([]);
   readonly saving = input(false);
   readonly submitLabel = input('Save employee');
 
@@ -89,6 +100,7 @@ export class EmployeeForm {
     status: new FormControl<EmployeeStatus>('active', { nonNullable: true, validators: [Validators.required] }),
     employmentType: new FormControl<EmploymentType>('full_time', { nonNullable: true, validators: [Validators.required] }),
     location: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    departmentId: new FormControl('dep-001', { nonNullable: true, validators: [Validators.required] }),
   });
 
   constructor() {
@@ -105,6 +117,7 @@ export class EmployeeForm {
           status: employee.status,
           employmentType: employee.employmentType,
           location: employee.location,
+          departmentId: employee.departmentId,
         });
       }
     });

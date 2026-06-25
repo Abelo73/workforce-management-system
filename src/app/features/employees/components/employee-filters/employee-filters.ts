@@ -1,6 +1,9 @@
-import { Component, output } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, input, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
+import { Department } from '../../../departments/models/department.model';
 import { EmployeeQuery } from '../../interfaces/employee-query.interface';
 import { EmployeeStatus, EmploymentType } from '../../models/employee.model';
 
@@ -8,6 +11,7 @@ type EmployeeFiltersForm = {
   search: FormControl<string>;
   status: FormControl<EmployeeStatus | 'all'>;
   employmentType: FormControl<EmploymentType | 'all'>;
+  departmentId: FormControl<string>;
 };
 
 @Component({
@@ -44,6 +48,16 @@ type EmployeeFiltersForm = {
         </select>
       </div>
 
+      <div class="field">
+        <label for="departmentId">Department</label>
+        <select id="departmentId" formControlName="departmentId">
+          <option value="all">All departments</option>
+          @for (department of departments(); track department.id) {
+            <option [value]="department.id">{{ department.name }}</option>
+          }
+        </select>
+      </div>
+
       <div class="filter-actions">
         <button type="button" class="button button--secondary" (click)="resetFilters()">Reset</button>
         <button type="submit" class="button button--primary">Apply</button>
@@ -53,45 +67,45 @@ type EmployeeFiltersForm = {
   styles: [`
     .filters {
       display: grid;
-      grid-template-columns: minmax(260px, 1fr) 180px 180px auto;
+      grid-template-columns: minmax(260px, 1fr) 160px 160px 190px auto;
       align-items: end;
-      gap: 0.85rem;
-      border: 1px solid #e4e7ec;
-      border-radius: 12px;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      gap: 0.75rem;
+      border: 1px solid var(--wf-line);
+      border-radius: var(--wf-radius-panel);
+      padding: 0.85rem;
+      background: var(--wf-canvas);
+      box-shadow: var(--wf-shadow-soft);
     }
 
     .field {
       display: grid;
-      gap: 0.4rem;
+      gap: 0.38rem;
     }
 
     label {
-      color: #344054;
-      font-size: 0.78rem;
-      font-weight: 750;
+      color: var(--wf-muted);
+      font-size: var(--wf-meta-size);
+      font-weight: 800;
     }
 
     input,
     select {
       width: 100%;
       min-height: 38px;
-      border: 1px solid #d0d5dd;
-      border-radius: 8px;
+      border: 1px solid var(--wf-line);
+      border-radius: var(--wf-radius-control);
       padding: 0 0.75rem;
-      background: #ffffff;
-      color: #101828;
+      background: color-mix(in srgb, var(--wf-canvas) 76%, white);
+      color: var(--wf-ink);
       font: inherit;
-      font-size: 0.9rem;
+      font-size: var(--wf-body-size);
       outline: none;
     }
 
     input:focus,
     select:focus {
-      border-color: #14b8a6;
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+      border-color: var(--wf-moss);
+      box-shadow: 0 0 0 3px var(--wf-focus);
     }
 
     .filter-actions {
@@ -101,24 +115,28 @@ type EmployeeFiltersForm = {
 
     .button {
       min-height: 38px;
-      border-radius: 8px;
+      border-radius: var(--wf-radius-control);
       padding: 0 0.85rem;
       font: inherit;
-      font-size: 0.88rem;
-      font-weight: 750;
+      font-size: 0.86rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .button--primary {
-      border: 1px solid #101828;
-      background: #101828;
-      color: #ffffff;
+      border: 1px solid var(--wf-moss);
+      background: var(--wf-moss);
+      color: var(--wf-canvas);
     }
 
     .button--secondary {
-      border: 1px solid #d0d5dd;
-      background: #ffffff;
-      color: #344054;
+      border: 1px solid var(--wf-line);
+      background: var(--wf-canvas);
+      color: var(--wf-ink);
+    }
+
+    .button:hover {
+      filter: brightness(0.98);
     }
 
     @media (max-width: 980px) {
@@ -148,14 +166,34 @@ type EmployeeFiltersForm = {
     }
   `],
 })
-export class EmployeeFilters {
+export class EmployeeFilters implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly departments = input<Department[]>([]);
   readonly filtersChanged = output<EmployeeQuery>();
 
   protected readonly filtersForm = new FormGroup<EmployeeFiltersForm>({
     search: new FormControl('', { nonNullable: true }),
     status: new FormControl<EmployeeStatus | 'all'>('all', { nonNullable: true }),
     employmentType: new FormControl<EmploymentType | 'all'>('all', { nonNullable: true }),
+    departmentId: new FormControl('all', { nonNullable: true }),
   });
+
+  ngOnInit(): void {
+    this.filtersForm.controls.search.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.applyFilters());
+
+    this.filtersForm.controls.status.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.applyFilters());
+    this.filtersForm.controls.employmentType.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.applyFilters());
+    this.filtersForm.controls.departmentId.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.applyFilters());
+  }
 
   protected applyFilters(): void {
     const formValue = this.filtersForm.getRawValue();
@@ -164,6 +202,7 @@ export class EmployeeFilters {
       search: formValue.search.trim() || undefined,
       status: formValue.status === 'all' ? undefined : formValue.status,
       employmentType: formValue.employmentType === 'all' ? undefined : formValue.employmentType,
+      departmentId: formValue.departmentId === 'all' ? undefined : formValue.departmentId,
       page: 1,
       pageSize: 50,
       sortBy: 'name',
@@ -172,11 +211,15 @@ export class EmployeeFilters {
   }
 
   protected resetFilters(): void {
-    this.filtersForm.reset({
-      search: '',
-      status: 'all',
-      employmentType: 'all',
-    });
+    this.filtersForm.reset(
+      {
+        search: '',
+        status: 'all',
+        employmentType: 'all',
+        departmentId: 'all',
+      },
+      { emitEvent: false },
+    );
 
     this.applyFilters();
   }

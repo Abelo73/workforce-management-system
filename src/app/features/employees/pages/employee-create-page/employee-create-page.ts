@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { EmployeeForm } from '../../components/employee-form/employee-form';
@@ -25,6 +25,7 @@ import { EmployeesStateService } from '../../services/employees-state.service';
         }
 
         <app-employee-form
+          [departments]="employeeState.departments()"
           [saving]="employeeState.saving()"
           submitLabel="Create employee"
           (formSubmitted)="createEmployee($event)"
@@ -46,9 +47,13 @@ import { EmployeesStateService } from '../../services/employees-state.service';
     @media (max-width: 760px) { .page-header { align-items: stretch; flex-direction: column; } }
   `],
 })
-export class EmployeeCreatePage {
+export class EmployeeCreatePage implements OnInit {
   protected readonly employeeState = inject(EmployeesStateService);
   private readonly router = inject(Router);
+
+  ngOnInit(): void {
+    this.employeeState.loadDepartments();
+  }
 
   protected createEmployee(formValue: EmployeeFormValue): void {
     const employee = this.buildEmployee(formValue);
@@ -81,7 +86,6 @@ export class EmployeeCreatePage {
         country: 'United States',
       },
       profileImageUrl: 'https://api.dicebear.com/8.x/initials/svg?seed=' + encodeURIComponent(formValue.firstName + ' ' + formValue.lastName) + '&backgroundType=gradientLinear',
-      departmentId: 'dep-001',
       managerEmployeeId: 'emp-001',
       hireDate: now.slice(0, 10),
       salary: 0,

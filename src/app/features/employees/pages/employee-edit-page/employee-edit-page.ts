@@ -28,6 +28,7 @@ import { EmployeesStateService } from '../../services/employees-state.service';
 
           <app-employee-form
             [employee]="employee"
+            [departments]="employeeState.departments()"
             [saving]="employeeState.saving()"
             submitLabel="Save changes"
             (formSubmitted)="saveEmployee(employee.id, $event)"
@@ -60,6 +61,8 @@ export class EmployeeEditPage implements OnInit {
   private readonly router = inject(Router);
 
   ngOnInit(): void {
+    this.employeeState.loadDepartments();
+
     const employeeId = this.route.snapshot.paramMap.get('id');
 
     if (employeeId) {

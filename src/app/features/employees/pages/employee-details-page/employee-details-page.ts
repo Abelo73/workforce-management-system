@@ -50,7 +50,7 @@ import { EmployeesStateService } from '../../services/employees-state.service';
               <h2>Employment</h2>
               <dl>
                 <div><dt>Type</dt><dd>{{ employee.employmentType.replace('_', ' ') }}</dd></div>
-                <div><dt>Department ID</dt><dd>{{ employee.departmentId }}</dd></div>
+                <div><dt>Department</dt><dd>{{ employeeState.departmentName(employee.departmentId) }}</dd></div>
                 <div><dt>Manager ID</dt><dd>{{ employee.managerEmployeeId ?? 'No manager assigned' }}</dd></div>
                 <div><dt>Hire date</dt><dd>{{ employee.hireDate | date: 'mediumDate' }}</dd></div>
               </dl>
@@ -110,6 +110,8 @@ export class EmployeeDetailsPage implements OnInit {
   private readonly router = inject(Router);
 
   ngOnInit(): void {
+    this.employeeState.loadDepartments();
+
     const employeeId = this.route.snapshot.paramMap.get('id');
 
     if (employeeId) {

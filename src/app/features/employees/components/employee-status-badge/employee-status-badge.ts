@@ -5,34 +5,44 @@ import { EmployeeStatus } from '../../models/employee.model';
 @Component({
   selector: 'app-employee-status-badge',
   template: `
-    <span class="status-badge" [class]="badgeClass()">
+    <span class="status-marker" [class]="markerClass()">
+      <span aria-hidden="true"></span>
       {{ label() }}
     </span>
   `,
   styles: [`
-    .status-badge {
+    .status-marker {
+      --status-color: var(--wf-muted);
       display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       width: fit-content;
-      border-radius: 999px;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.78rem;
-      font-weight: 750;
+      color: var(--wf-ink);
+      font-size: var(--wf-meta-size);
+      font-weight: 800;
       text-transform: capitalize;
+      white-space: nowrap;
     }
 
-    .status-badge--active {
-      background: #ecfdf3;
-      color: #027a48;
+    .status-marker span {
+      display: block;
+      width: 0.48rem;
+      height: 1.35rem;
+      border-radius: 999px;
+      background: var(--status-color);
+      box-shadow: inset 0 -5px 0 rgba(255, 255, 255, 0.28);
     }
 
-    .status-badge--inactive {
-      background: #f2f4f7;
-      color: #475467;
+    .status-marker--active {
+      --status-color: var(--wf-moss);
     }
 
-    .status-badge--on-leave {
-      background: #fffaeb;
-      color: #b54708;
+    .status-marker--inactive {
+      --status-color: var(--wf-clay);
+    }
+
+    .status-marker--on-leave {
+      --status-color: #c18a36;
     }
   `],
 })
@@ -41,9 +51,9 @@ export class EmployeeStatusBadge {
 
   protected readonly label = computed(() => this.status().replace('_', ' '));
 
-  protected readonly badgeClass = computed(() => {
+  protected readonly markerClass = computed(() => {
     const modifier = this.status().replace('_', '-');
 
-    return `status-badge status-badge--${modifier}`;
+    return `status-marker status-marker--${modifier}`;
   });
 }

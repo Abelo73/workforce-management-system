@@ -1,6 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { catchError, finalize, tap, throwError } from 'rxjs';
 
+import { Department } from '../../departments/models/department.model';
+import { DepartmentsApiService } from '../../departments/services/departments-api.service';
 import { Employee } from '../models/employee.model';
 import { EmployeeQuery } from '../interfaces/employee-query.interface';
 import { EmployeesApiService } from './employees-api.service';
@@ -10,7 +12,9 @@ import { EmployeesApiService } from './employees-api.service';
 })
 export class EmployeesStateService {
   private readonly employeesApi = inject(EmployeesApiService);
+  private readonly departmentsApi = inject(DepartmentsApiService);
 
+  readonly departments = signal<Department[]>([]);
   readonly employees = signal<Employee[]>([]);
   readonly selectedEmployee = signal<Employee | null>(null);
   readonly query = signal<EmployeeQuery>({
@@ -22,6 +26,7 @@ export class EmployeesStateService {
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
+  readonly departmentsLoading = signal(false);
 
   readonly totalEmployees = computed(() => this.employees().length);
   readonly activeEmployees = computed(() =>
@@ -33,6 +38,26 @@ export class EmployeesStateService {
   readonly inactiveEmployees = computed(() =>
     this.employees().filter((employee) => employee.status === 'inactive').length,
   );
+
+  loadDepartments(): void {
+    this.departmentsLoading.set(true);
+
+    this.departmentsApi
+      .getDepartments()
+      .pipe(finalize(() => this.departmentsLoading.set(false)))
+      .subscribe({
+        next: (departments) => {
+          this.departments.set(departments);
+        },
+        error: () => {
+          this.error.set('Unable to load departments. Some filters may be unavailable.');
+        },
+      });
+  }
+
+  departmentName(departmentId: string): string {
+    return this.departments().find((department) => department.id === departmentId)?.name ?? departmentId;
+  }
 
   loadEmployees(query: EmployeeQuery = this.query()): void {
     this.loading.set(true);
