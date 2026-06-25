@@ -4,12 +4,27 @@ export const DEPARTMENTS_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('../../shared/components/page-placeholder/page-placeholder').then(
-        (m) => m.PagePlaceholder,
+      import('./pages/departments-page/departments-page').then((m) => m.DepartmentsPage),
+  },
+  {
+    path: 'new',
+    loadComponent: () =>
+      import('./pages/department-create-page/department-create-page').then(
+        (m) => m.DepartmentCreatePage,
       ),
-    data: {
-      title: 'Departments',
-      description: 'Department structure, managers, and employee assignments.',
-    },
+  },
+  {
+    path: ':id/edit',
+    loadComponent: () =>
+      import('./pages/department-edit-page/department-edit-page').then(
+        (m) => m.DepartmentEditPage,
+      ),
+  },
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./pages/department-details-page/department-details-page').then(
+        (m) => m.DepartmentDetailsPage,
+      ),
   },
 ];
