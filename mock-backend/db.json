@@ -29738,5 +29738,955 @@
         ]
       }
     }
+  ],
+  "dashboardCharts": [
+    {
+      "id": "dashboard-workload-trend",
+      "name": "Workload trend",
+      "description": "Showing people operations activity for the last 3 months",
+      "status": "active",
+      "unit": "items",
+      "range": "last_3_months",
+      "series": [
+        {
+          "id": "review-work",
+          "label": "Review work",
+          "tone": "muted",
+          "points": [
+            {
+              "label": "",
+              "dayLabel": "Apr 1",
+              "value": 56
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 2",
+              "value": 74
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 3",
+              "value": 73
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 4",
+              "value": 71
+            },
+            {
+              "label": "Apr 5",
+              "dayLabel": "Apr 5",
+              "value": 102
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 6",
+              "value": 80
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 7",
+              "value": 94
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 8",
+              "value": 141
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 9",
+              "value": 74
+            },
+            {
+              "label": "Apr 10",
+              "dayLabel": "Apr 10",
+              "value": 60
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 11",
+              "value": 136
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 12",
+              "value": 87
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 13",
+              "value": 75
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 14",
+              "value": 113
+            },
+            {
+              "label": "Apr 15",
+              "dayLabel": "Apr 15",
+              "value": 55
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 16",
+              "value": 63
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 17",
+              "value": 151
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 18",
+              "value": 100
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 19",
+              "value": 62
+            },
+            {
+              "label": "Apr 20",
+              "dayLabel": "Apr 20",
+              "value": 51
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 21",
+              "value": 57
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 22",
+              "value": 102
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 23",
+              "value": 196
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 24",
+              "value": 103
+            },
+            {
+              "label": "Apr 25",
+              "dayLabel": "Apr 25",
+              "value": 47
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 26",
+              "value": 43
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 27",
+              "value": 56
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 28",
+              "value": 63
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 29",
+              "value": 72
+            },
+            {
+              "label": "Apr 30",
+              "dayLabel": "Apr 30",
+              "value": 118
+            },
+            {
+              "label": "",
+              "dayLabel": "May 1",
+              "value": 59
+            },
+            {
+              "label": "",
+              "dayLabel": "May 2",
+              "value": 75
+            },
+            {
+              "label": "",
+              "dayLabel": "May 3",
+              "value": 172
+            },
+            {
+              "label": "",
+              "dayLabel": "May 4",
+              "value": 98
+            },
+            {
+              "label": "May 5",
+              "dayLabel": "May 5",
+              "value": 78
+            },
+            {
+              "label": "",
+              "dayLabel": "May 6",
+              "value": 161
+            },
+            {
+              "label": "",
+              "dayLabel": "May 7",
+              "value": 101
+            },
+            {
+              "label": "",
+              "dayLabel": "May 8",
+              "value": 101
+            },
+            {
+              "label": "",
+              "dayLabel": "May 9",
+              "value": 163
+            },
+            {
+              "label": "May 10",
+              "dayLabel": "May 10",
+              "value": 85
+            },
+            {
+              "label": "",
+              "dayLabel": "May 11",
+              "value": 78
+            },
+            {
+              "label": "",
+              "dayLabel": "May 12",
+              "value": 184
+            },
+            {
+              "label": "",
+              "dayLabel": "May 13",
+              "value": 107
+            },
+            {
+              "label": "",
+              "dayLabel": "May 14",
+              "value": 98
+            },
+            {
+              "label": "May 15",
+              "dayLabel": "May 15",
+              "value": 193
+            },
+            {
+              "label": "",
+              "dayLabel": "May 16",
+              "value": 78
+            },
+            {
+              "label": "",
+              "dayLabel": "May 17",
+              "value": 39
+            },
+            {
+              "label": "",
+              "dayLabel": "May 18",
+              "value": 57
+            },
+            {
+              "label": "",
+              "dayLabel": "May 19",
+              "value": 87
+            },
+            {
+              "label": "May 20",
+              "dayLabel": "May 20",
+              "value": 150
+            },
+            {
+              "label": "",
+              "dayLabel": "May 21",
+              "value": 75
+            },
+            {
+              "label": "",
+              "dayLabel": "May 22",
+              "value": 53
+            },
+            {
+              "label": "",
+              "dayLabel": "May 23",
+              "value": 106
+            },
+            {
+              "label": "",
+              "dayLabel": "May 24",
+              "value": 219
+            },
+            {
+              "label": "May 25",
+              "dayLabel": "May 25",
+              "value": 113
+            },
+            {
+              "label": "",
+              "dayLabel": "May 26",
+              "value": 82
+            },
+            {
+              "label": "",
+              "dayLabel": "May 27",
+              "value": 178
+            },
+            {
+              "label": "",
+              "dayLabel": "May 28",
+              "value": 106
+            },
+            {
+              "label": "",
+              "dayLabel": "May 29",
+              "value": 70
+            },
+            {
+              "label": "May 30",
+              "dayLabel": "May 30",
+              "value": 56
+            },
+            {
+              "label": "",
+              "dayLabel": "May 31",
+              "value": 36
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 1",
+              "value": 54
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 2",
+              "value": 137
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 3",
+              "value": 89
+            },
+            {
+              "label": "Jun 4",
+              "dayLabel": "Jun 4",
+              "value": 55
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 5",
+              "value": 69
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 6",
+              "value": 158
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 7",
+              "value": 98
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 8",
+              "value": 96
+            },
+            {
+              "label": "Jun 9",
+              "dayLabel": "Jun 9",
+              "value": 153
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 10",
+              "value": 84
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 11",
+              "value": 81
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 12",
+              "value": 183
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 13",
+              "value": 140
+            },
+            {
+              "label": "Jun 14",
+              "dayLabel": "Jun 14",
+              "value": 181
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 15",
+              "value": 84
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 16",
+              "value": 35
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 17",
+              "value": 73
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 18",
+              "value": 187
+            },
+            {
+              "label": "Jun 19",
+              "dayLabel": "Jun 19",
+              "value": 99
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 20",
+              "value": 72
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 21",
+              "value": 153
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 22",
+              "value": 84
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 23",
+              "value": 100
+            },
+            {
+              "label": "Jun 24",
+              "dayLabel": "Jun 24",
+              "value": 211
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 25",
+              "value": 108
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 26",
+              "value": 83
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 27",
+              "value": 184
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 28",
+              "value": 114
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 29",
+              "value": 110
+            },
+            {
+              "label": "Jun 30",
+              "dayLabel": "Jun 30",
+              "value": 194
+            }
+          ]
+        },
+        {
+          "id": "open-work",
+          "label": "Open work",
+          "tone": "primary",
+          "points": [
+            {
+              "label": "",
+              "dayLabel": "Apr 1",
+              "value": 18
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 2",
+              "value": 35
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 3",
+              "value": 23
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 4",
+              "value": 14
+            },
+            {
+              "label": "Apr 5",
+              "dayLabel": "Apr 5",
+              "value": 40
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 6",
+              "value": 37
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 7",
+              "value": 29
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 8",
+              "value": 45
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 9",
+              "value": 31
+            },
+            {
+              "label": "Apr 10",
+              "dayLabel": "Apr 10",
+              "value": 27
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 11",
+              "value": 44
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 12",
+              "value": 24
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 13",
+              "value": 34
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 14",
+              "value": 47
+            },
+            {
+              "label": "Apr 15",
+              "dayLabel": "Apr 15",
+              "value": 8
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 16",
+              "value": 17
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 17",
+              "value": 67
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 18",
+              "value": 38
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 19",
+              "value": 10
+            },
+            {
+              "label": "Apr 20",
+              "dayLabel": "Apr 20",
+              "value": 15
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 21",
+              "value": 28
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 22",
+              "value": 36
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 23",
+              "value": 66
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 24",
+              "value": 40
+            },
+            {
+              "label": "Apr 25",
+              "dayLabel": "Apr 25",
+              "value": 23
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 26",
+              "value": 8
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 27",
+              "value": 9
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 28",
+              "value": 26
+            },
+            {
+              "label": "",
+              "dayLabel": "Apr 29",
+              "value": 32
+            },
+            {
+              "label": "Apr 30",
+              "dayLabel": "Apr 30",
+              "value": 37
+            },
+            {
+              "label": "",
+              "dayLabel": "May 1",
+              "value": 12
+            },
+            {
+              "label": "",
+              "dayLabel": "May 2",
+              "value": 33
+            },
+            {
+              "label": "",
+              "dayLabel": "May 3",
+              "value": 72
+            },
+            {
+              "label": "",
+              "dayLabel": "May 4",
+              "value": 27
+            },
+            {
+              "label": "May 5",
+              "dayLabel": "May 5",
+              "value": 22
+            },
+            {
+              "label": "",
+              "dayLabel": "May 6",
+              "value": 71
+            },
+            {
+              "label": "",
+              "dayLabel": "May 7",
+              "value": 39
+            },
+            {
+              "label": "",
+              "dayLabel": "May 8",
+              "value": 27
+            },
+            {
+              "label": "",
+              "dayLabel": "May 9",
+              "value": 61
+            },
+            {
+              "label": "May 10",
+              "dayLabel": "May 10",
+              "value": 40
+            },
+            {
+              "label": "",
+              "dayLabel": "May 11",
+              "value": 26
+            },
+            {
+              "label": "",
+              "dayLabel": "May 12",
+              "value": 61
+            },
+            {
+              "label": "",
+              "dayLabel": "May 13",
+              "value": 41
+            },
+            {
+              "label": "",
+              "dayLabel": "May 14",
+              "value": 45
+            },
+            {
+              "label": "May 15",
+              "dayLabel": "May 15",
+              "value": 72
+            },
+            {
+              "label": "",
+              "dayLabel": "May 16",
+              "value": 18
+            },
+            {
+              "label": "",
+              "dayLabel": "May 17",
+              "value": 15
+            },
+            {
+              "label": "",
+              "dayLabel": "May 18",
+              "value": 26
+            },
+            {
+              "label": "",
+              "dayLabel": "May 19",
+              "value": 24
+            },
+            {
+              "label": "May 20",
+              "dayLabel": "May 20",
+              "value": 50
+            },
+            {
+              "label": "",
+              "dayLabel": "May 21",
+              "value": 33
+            },
+            {
+              "label": "",
+              "dayLabel": "May 22",
+              "value": 22
+            },
+            {
+              "label": "",
+              "dayLabel": "May 23",
+              "value": 30
+            },
+            {
+              "label": "",
+              "dayLabel": "May 24",
+              "value": 81
+            },
+            {
+              "label": "May 25",
+              "dayLabel": "May 25",
+              "value": 51
+            },
+            {
+              "label": "",
+              "dayLabel": "May 26",
+              "value": 32
+            },
+            {
+              "label": "",
+              "dayLabel": "May 27",
+              "value": 59
+            },
+            {
+              "label": "",
+              "dayLabel": "May 28",
+              "value": 37
+            },
+            {
+              "label": "",
+              "dayLabel": "May 29",
+              "value": 33
+            },
+            {
+              "label": "May 30",
+              "dayLabel": "May 30",
+              "value": 18
+            },
+            {
+              "label": "",
+              "dayLabel": "May 31",
+              "value": -1
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 1",
+              "value": 18
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 2",
+              "value": 61
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 3",
+              "value": 29
+            },
+            {
+              "label": "Jun 4",
+              "dayLabel": "Jun 4",
+              "value": 8
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 5",
+              "value": 27
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 6",
+              "value": 69
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 7",
+              "value": 30
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 8",
+              "value": 27
+            },
+            {
+              "label": "Jun 9",
+              "dayLabel": "Jun 9",
+              "value": 65
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 10",
+              "value": 36
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 11",
+              "value": 20
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 12",
+              "value": 65
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 13",
+              "value": 62
+            },
+            {
+              "label": "Jun 14",
+              "dayLabel": "Jun 14",
+              "value": 74
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 15",
+              "value": 20
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 16",
+              "value": 6
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 17",
+              "value": 34
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 18",
+              "value": 74
+            },
+            {
+              "label": "Jun 19",
+              "dayLabel": "Jun 19",
+              "value": 26
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 20",
+              "value": 25
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 21",
+              "value": 68
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 22",
+              "value": 27
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 23",
+              "value": 26
+            },
+            {
+              "label": "Jun 24",
+              "dayLabel": "Jun 24",
+              "value": 86
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 25",
+              "value": 48
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 26",
+              "value": 24
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 27",
+              "value": 63
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 28",
+              "value": 48
+            },
+            {
+              "label": "",
+              "dayLabel": "Jun 29",
+              "value": 47
+            },
+            {
+              "label": "Jun 30",
+              "dayLabel": "Jun 30",
+              "value": 68
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-06-25T09:00:00.000Z",
+      "updatedAt": "2026-06-25T13:47:43.671Z",
+      "metadata": {
+        "source": "mock-backend",
+        "environment": "development",
+        "createdBy": "system",
+        "updatedBy": "system",
+        "version": 2,
+        "tags": [
+          "dashboard",
+          "chart",
+          "dense-series"
+        ]
+      }
+    }
   ]
 }
